@@ -628,7 +628,7 @@
           {
             "type": "device",
             "name": "device",
-            "filter": "driver_id=pulse-server|pulse-node"
+            "filter": "driver_uri=homey:app:com.magnusri.pulsemonitoring"
           }
         ]
       },

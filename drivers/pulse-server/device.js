@@ -130,8 +130,8 @@ class PulseServerDevice extends Homey.Device {
       await this.setCapabilityValue('alarm_generic', alertCount > 0);
 
       // Trigger alert flow if alerts changed
-      const oldAlertCount = this.getCapabilityValue('meter_alerts');
-      if (alertCount > oldAlertCount) {
+      const oldAlertCount = this.getCapabilityValue('meter_alerts') || 0;
+      if (alertCount > oldAlertCount && oldAlertCount > 0) {
         await this.homey.flow.getDeviceTriggerCard('alert_triggered')
           .trigger(this, { alert_count: alertCount })
           .catch(err => this.error('Error triggering alert:', err));

@@ -139,8 +139,8 @@ class PulseNodeDevice extends Homey.Device {
         await this.setCapabilityValue('measure_cpu', Math.round(cpuUsage * 10) / 10);
         
         // Trigger high CPU flow if threshold exceeded
-        const oldCpu = this.getCapabilityValue('measure_cpu');
-        if (cpuUsage > 80 && oldCpu <= 80) {
+        const oldCpu = this.getCapabilityValue('measure_cpu') || 0;
+        if (cpuUsage > 80 && oldCpu !== null && oldCpu <= 80) {
           await this.homey.flow.getDeviceTriggerCard('high_cpu')
             .trigger(this, { cpu_usage: cpuUsage }, { threshold: 80 })
             .catch(err => this.error('Error triggering high_cpu:', err));
@@ -153,8 +153,8 @@ class PulseNodeDevice extends Homey.Device {
         await this.setCapabilityValue('measure_memory', Math.round(memoryUsage * 10) / 10);
         
         // Trigger high memory flow if threshold exceeded
-        const oldMemory = this.getCapabilityValue('measure_memory');
-        if (memoryUsage > 80 && oldMemory <= 80) {
+        const oldMemory = this.getCapabilityValue('measure_memory') || 0;
+        if (memoryUsage > 80 && oldMemory !== null && oldMemory <= 80) {
           await this.homey.flow.getDeviceTriggerCard('high_memory')
             .trigger(this, { memory_usage: memoryUsage }, { threshold: 80 })
             .catch(err => this.error('Error triggering high_memory:', err));
@@ -167,8 +167,8 @@ class PulseNodeDevice extends Homey.Device {
         await this.setCapabilityValue('measure_storage', Math.round(storageUsage * 10) / 10);
         
         // Trigger high storage flow if threshold exceeded
-        const oldStorage = this.getCapabilityValue('measure_storage');
-        if (storageUsage > 80 && oldStorage <= 80) {
+        const oldStorage = this.getCapabilityValue('measure_storage') || 0;
+        if (storageUsage > 80 && oldStorage !== null && oldStorage <= 80) {
           await this.homey.flow.getDeviceTriggerCard('high_storage')
             .trigger(this, { storage_usage: storageUsage }, { threshold: 80 })
             .catch(err => this.error('Error triggering high_storage:', err));
