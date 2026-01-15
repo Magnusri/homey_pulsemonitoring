@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      padding: 20px;
+    }
+    .form-group {
+      margin-bottom: 15px;
+    }
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: 500;
+    }
+    input {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      box-sizing: border-box;
+    }
+    button {
+      background-color: #00A3E0;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 10px;
+    }
+    button:hover {
+      background-color: #0082b3;
+    }
+    .error {
+      color: red;
+      margin-top: 10px;
+      display: none;
+    }
+    .success {
+      color: green;
+      margin-top: 10px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <h2>Connect to Pulse Server</h2>
+  
+  <div class="form-group">
+    <label for="host">Pulse Server IP/Hostname:</label>
+    <input type="text" id="host" placeholder="192.168.1.100" required>
+  </div>
+  
+  <div class="form-group">
+    <label for="port">Port:</label>
+    <input type="number" id="port" value="7655" required>
+  </div>
+  
+  <div class="form-group">
+    <label for="token">API Token:</label>
+    <input type="password" id="token" placeholder="Your API token" required>
+  </div>
+  
+  <button id="test-button">Test Connection & Continue</button>
+  
+  <div class="error" id="error-message"></div>
+  <div class="success" id="success-message"></div>
+
+  <script>
+    const testButton = document.getElementById('test-button');
+    const errorMessage = document.getElementById('error-message');
+    const successMessage = document.getElementById('success-message');
+
+    testButton.addEventListener('click', async () => {
+      const host = document.getElementById('host').value;
+      const port = document.getElementById('port').value;
+      const token = document.getElementById('token').value;
+
+      if (!host || !token) {
+        showError('Please fill in all required fields');
+        return;
+      }
+
+      testButton.disabled = true;
+      testButton.textContent = 'Testing connection...';
+      hideMessages();
+
+      try {
+        await Homey.emit('test_connection', { host, port: parseInt(port), token });
+        await Homey.nextView();
+      } catch (error) {
+        showError(error.message || 'Connection failed');
+        testButton.disabled = false;
+        testButton.textContent = 'Test Connection & Continue';
+      }
+    });
+
+    function showError(message) {
+      errorMessage.textContent = message;
+      errorMessage.style.display = 'block';
+      successMessage.style.display = 'none';
+    }
+
+    function showSuccess(message) {
+      successMessage.textContent = message;
+      successMessage.style.display = 'block';
+      errorMessage.style.display = 'none';
+    }
+
+    function hideMessages() {
+      errorMessage.style.display = 'none';
+      successMessage.style.display = 'none';
+    }
+  </script>
+</body>
+</html>

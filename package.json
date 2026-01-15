@@ -1,0 +1,24 @@
+{
+  "name": "com.magnusri.pulsemonitoring",
+  "version": "1.0.0",
+  "description": "Homey App for Pulse Monitoring integration",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"No tests specified\" && exit 0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Magnusri/homey_pulsemonitoring"
+  },
+  "keywords": [
+    "homey",
+    "pulse",
+    "monitoring",
+    "proxmox"
+  ],
+  "author": "Magnus Ri",
+  "license": "MIT",
+  "dependencies": {
+    "homey": "^3.0.0"
+  }
+}
