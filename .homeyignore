@@ -9,3 +9,4 @@ tmp/
 test/
 *.md
 !README.md
+.homeybuild/
