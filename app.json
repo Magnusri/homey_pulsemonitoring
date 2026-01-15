@@ -44,8 +44,7 @@
       },
       "getable": true,
       "setable": false,
-      "uiComponent": "sensor",
-      "icon": "/assets/health.svg"
+      "uiComponent": "sensor"
     },
     "measure_uptime": {
       "type": "number",
@@ -57,8 +56,7 @@
       },
       "getable": true,
       "setable": false,
-      "uiComponent": "sensor",
-      "icon": "/assets/uptime.svg"
+      "uiComponent": "sensor"
     },
     "meter_alerts": {
       "type": "number",
@@ -70,8 +68,7 @@
       },
       "getable": true,
       "setable": false,
-      "uiComponent": "sensor",
-      "icon": "/assets/alert.svg"
+      "uiComponent": "sensor"
     },
     "meter_nodes": {
       "type": "number",
@@ -83,8 +80,7 @@
       },
       "getable": true,
       "setable": false,
-      "uiComponent": "sensor",
-      "icon": "/assets/node.svg"
+      "uiComponent": "sensor"
     },
     "meter_vms": {
       "type": "number",
@@ -96,8 +92,7 @@
       },
       "getable": true,
       "setable": false,
-      "uiComponent": "sensor",
-      "icon": "/assets/vm.svg"
+      "uiComponent": "sensor"
     },
     "meter_containers": {
       "type": "number",
@@ -109,8 +104,7 @@
       },
       "getable": true,
       "setable": false,
-      "uiComponent": "sensor",
-      "icon": "/assets/container.svg"
+      "uiComponent": "sensor"
     },
     "measure_cpu": {
       "type": "number",
@@ -125,8 +119,7 @@
       "decimals": 1,
       "getable": true,
       "setable": false,
-      "uiComponent": "sensor",
-      "icon": "/assets/cpu.svg"
+      "uiComponent": "sensor"
     },
     "measure_memory": {
       "type": "number",
@@ -141,8 +134,7 @@
       "decimals": 1,
       "getable": true,
       "setable": false,
-      "uiComponent": "sensor",
-      "icon": "/assets/memory.svg"
+      "uiComponent": "sensor"
     },
     "measure_storage": {
       "type": "number",
@@ -157,8 +149,7 @@
       "decimals": 1,
       "getable": true,
       "setable": false,
-      "uiComponent": "sensor",
-      "icon": "/assets/storage.svg"
+      "uiComponent": "sensor"
     }
   },
   "drivers": [
@@ -649,13 +640,7 @@
         "hint": {
           "en": "Get current system status as text"
         },
-        "droptoken": {
-          "name": "status_text",
-          "type": "string",
-          "title": {
-            "en": "Status"
-          }
-        },
+        "droptoken": "string",
         "args": [
           {
             "type": "device",
